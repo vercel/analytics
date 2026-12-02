@@ -23,7 +23,8 @@ export type ExposureAssignmentReason =
   | 'split'
   | 'variant'
   | 'rollout'
-  | 'override';
+  | 'override'
+  | 'not-in-layer';
 
 export interface ExposureInput {
   experimentId: string;
@@ -33,6 +34,8 @@ export interface ExposureInput {
   assignmentReason?: ExposureAssignmentReason;
   rampId?: string;
   rampPercentage?: number;
+  /** Identifier of the layer in which the experiment runs. */
+  layerId?: string;
 }
 
 /**

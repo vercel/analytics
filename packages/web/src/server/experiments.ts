@@ -60,6 +60,7 @@ export async function trackExposure(
     ...(input.rampPercentage !== undefined && {
       rampPercentage: input.rampPercentage,
     }),
+    ...(input.layerId !== undefined && { layerId: input.layerId }),
   };
 
   if (!endpoint) {

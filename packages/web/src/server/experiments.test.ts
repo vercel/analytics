@@ -192,6 +192,39 @@ describe('trackExposure', () => {
       );
     });
 
+    it('includes the layer id when provided', async () => {
+      await trackExposure(
+        {
+          ...exposure,
+          assignmentReason: 'not-in-layer',
+          layerId: 'layer_a',
+        },
+        { headers },
+      );
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock).toHaveBeenCalledWith(
+        `https://${appDomain}/_vercel/insights/exposure`,
+        expect.objectContaining({
+          body: JSON.stringify({
+            o: `https://${appDomain}`,
+            ts: vi.getMockedSystemTime()?.getTime(),
+            sdkn,
+            sdkv,
+            r: '',
+            en: exposure.experimentId,
+            ed: {
+              variantId: exposure.variantId,
+              unitKey: exposure.unitKey,
+              unitValue: exposure.unitValue,
+              assignmentReason: 'not-in-layer',
+              layerId: 'layer_a',
+            },
+          }),
+        }),
+      );
+    });
+
     it('includes attribution passed on the call side', async () => {
       await trackExposure(
         {
