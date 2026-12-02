@@ -29,7 +29,6 @@ test.describe('pageview', () => {
         page: 'http://localhost:3000/navigation/first',
         payload: {
           o: 'http://localhost:3000/navigation/first',
-          ts: expect.any(Number),
           r: '',
           sv: expect.any(String),
           sdkn: '@vercel/analytics/next',
@@ -41,7 +40,6 @@ test.describe('pageview', () => {
         page: 'http://localhost:3000/navigation/second',
         payload: {
           o: 'http://localhost:3000/navigation/second',
-          ts: expect.any(Number),
           sv: expect.any(String),
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
@@ -90,7 +88,6 @@ test.describe('pageview', () => {
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
           sv: expect.any(String),
-          ts: expect.any(Number),
         },
       },
       {
@@ -101,7 +98,6 @@ test.describe('pageview', () => {
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
           sv: expect.any(String),
-          ts: expect.any(Number),
         },
       },
       {
@@ -112,7 +108,6 @@ test.describe('pageview', () => {
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
           sv: expect.any(String),
-          ts: expect.any(Number),
         },
       },
       {
@@ -123,7 +118,6 @@ test.describe('pageview', () => {
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
           sv: expect.any(String),
-          ts: expect.any(Number),
         },
       },
     ]);
@@ -157,7 +151,6 @@ test.describe('pageview', () => {
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
           sv: expect.any(String),
-          ts: expect.any(Number),
           r: '',
         },
       },
@@ -169,7 +162,6 @@ test.describe('pageview', () => {
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
           sv: expect.any(String),
-          ts: expect.any(Number),
         },
       },
     ]);
