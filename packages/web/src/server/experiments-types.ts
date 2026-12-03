@@ -34,7 +34,6 @@ export interface ExposureInput {
   assignmentReason?: ExposureAssignmentReason;
   rampId?: string;
   rampPercentage?: number;
-  /** Identifier of the layer in which the experiment runs. */
   layerId?: string;
 }
 
