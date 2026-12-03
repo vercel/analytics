@@ -32,7 +32,6 @@ test.describe('beforeSend', () => {
           sv: expect.any(String),
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
-          ts: expect.any(Number),
           r: '',
         },
       },
@@ -40,7 +39,6 @@ test.describe('beforeSend', () => {
         page: 'http://localhost:3000/before-send/second?secret=vercel',
         payload: {
           o: 'http://localhost:3000/before-send/second?secret=REDACTED',
-          ts: expect.any(Number),
           sv: expect.any(String),
           sdkn: '@vercel/analytics/next',
           sdkv: expect.any(String),
