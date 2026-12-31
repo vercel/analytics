@@ -1,5 +1,27 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { getBasePath, getConfigString } from './utils';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { getBasePath, getConfigString, useRoute } from './utils';
+
+const { useSearchParams } = vi.hoisted(() => ({
+  useSearchParams: vi.fn<() => URLSearchParams | null>(),
+}));
+
+vi.mock('next/navigation.js', () => ({
+  useParams: () => ({}),
+  usePathname: () => '/posts/123',
+  useSearchParams,
+}));
+
+describe('useRoute()', () => {
+  it('keeps the pathname when search params are unavailable', () => {
+    useSearchParams.mockReturnValueOnce(null);
+    expect(useRoute()).toEqual({ route: '/posts/123', path: '/posts/123' });
+  });
+
+  it('still falls back to search params for the Pages Router', () => {
+    useSearchParams.mockReturnValueOnce(new URLSearchParams('id=123'));
+    expect(useRoute()).toEqual({ route: '/posts/[id]', path: '/posts/123' });
+  });
+});
 
 const processSave = { ...process };
 const envSave = { ...process.env };

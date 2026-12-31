@@ -17,7 +17,7 @@ export const useRoute = (): {
   // in Next.js@13, useParams() could return an empty object for pages router, and we default to searchParams.
   const finalParams = Object.keys(params).length
     ? params
-    : Object.fromEntries(searchParams.entries());
+    : Object.fromEntries(searchParams?.entries() ?? []);
   return { route: computeRoute(path, finalParams), path };
 };
 
